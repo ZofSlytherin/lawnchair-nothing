@@ -345,6 +345,32 @@ class PreferenceManager2 @Inject constructor(
         defaultValue = setOf(),
     )
 
+    val nothingMonochromeIcons = preference(
+        key = booleanPreferencesKey(name = "nothing_monochrome_icons"),
+        defaultValue = true,
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    val nothingSmartDrawer = preference(
+        key = booleanPreferencesKey(name = "nothing_smart_drawer"),
+        defaultValue = true,
+    )
+
+    val nothingDrawerAzMode = preference(
+        key = booleanPreferencesKey(name = "nothing_drawer_az_mode"),
+        defaultValue = false,
+    )
+
+    val nothingSmartFolders = preference(
+        key = booleanPreferencesKey(name = "nothing_smart_folders"),
+        defaultValue = true,
+    )
+
+    val nothingWidgetRecommendations = preference(
+        key = booleanPreferencesKey(name = "nothing_widget_recommendations"),
+        defaultValue = true,
+    )
+
     val roundedWidgets = preference(
         key = booleanPreferencesKey(name = "rounded_widgets"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_rounded_widgets),

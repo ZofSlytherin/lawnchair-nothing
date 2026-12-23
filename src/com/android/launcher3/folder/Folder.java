@@ -714,6 +714,8 @@ public class Folder extends AbstractFloatingView implements ClipPathView, DragSo
             mFolderName.setText("");
             mFolderName.setHint(R.string.folder_hint_text);
         }
+        app.lawnchair.folder.NothingFolderBridge.applyFolderCustomization(
+                getContext(), this, mFolderName, mInfo.id);
     }
 
     /**

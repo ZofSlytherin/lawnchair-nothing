@@ -218,6 +218,8 @@ public class WidgetsFullSheet extends BaseWidgetSheet
                 mContent);
         mContent.setOutlineProvider(mViewOutlineProvider);
         mContent.setClipToOutline(true);
+        app.lawnchair.views.NothingWidgetRecommendationsBridge.applyNothingSheetTheme(
+                getContext(), mContent);
         setupSheet();
     }
 
@@ -658,6 +660,12 @@ public class WidgetsFullSheet extends BaseWidgetSheet
         if (mRecommendedWidgetsMap.isEmpty()) {
             mRecommendedWidgetsMap =
                     mActivityContext.getWidgetPickerDataProvider().get().getRecommendations();
+            if (mRecommendedWidgetsMap.isEmpty()) {
+                mRecommendedWidgetsMap =
+                        app.lawnchair.views.NothingWidgetRecommendationsBridge.buildRecommendations(
+                                getContext(),
+                                mActivityContext.getWidgetPickerDataProvider().get().getAllWidgets());
+            }
             forceUpdate = true;
         }
         mRecommendedWidgetsCount = mWidgetRecommendationsView.setRecommendations(

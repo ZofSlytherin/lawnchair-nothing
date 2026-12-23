@@ -3,6 +3,8 @@ package app.lawnchair.folder
 import android.graphics.Rect
 import android.graphics.RectF
 import android.view.View
+import app.lawnchair.data.AppDatabase
+import app.lawnchair.views.ComposeBottomSheet
 import com.android.launcher3.DropTarget
 import com.android.launcher3.Launcher
 import com.android.launcher3.R
@@ -11,6 +13,11 @@ import com.android.launcher3.folder.FolderIcon
 import com.android.launcher3.logging.StatsLogManager
 import com.android.launcher3.model.data.ItemInfo
 import com.android.launcher3.views.OptionsPopupView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 
 /**
  * Home-screen folders aren't [com.android.launcher3.BubbleTextView]s, so a long-press on one
@@ -50,6 +57,37 @@ object FolderLongPress {
                     StatsLogManager.LauncherEvent.IGNORE,
                 ) {
                     folderIcon.toggleCoverMode()
+                    true
+                },
+                OptionsPopupView.OptionItem(
+                    launcher,
+                    R.string.action_customize,
+                    R.drawable.ic_apps,
+                    StatsLogManager.LauncherEvent.IGNORE,
+                ) {
+                    val dao = AppDatabase.INSTANCE.get(launcher).nothingDao()
+                    val initial = runCatching {
+                        runBlocking { dao.getFolderCustomization(folderInfo.id.toLong()) }
+                    }.getOrNull()
+                    ComposeBottomSheet.show(launcher) {
+                        NothingFolderCustomizationSheet(
+                            folderId = folderInfo.id.toLong(),
+                            initial = initial,
+                            onSave = { entity ->
+                                CoroutineScope(Dispatchers.IO).launch {
+                                    dao.upsertFolderCustomization(entity)
+                                    withContext(Dispatchers.Main) {
+                                        entity.displayName?.let { newName ->
+                                            folderInfo.setTitle(newName, launcher.modelWriter)
+                                        }
+                                        folderIcon.folder?.reapplyItemInfo()
+                                        close(true)
+                                    }
+                                }
+                            },
+                            onDismiss = { close(true) },
+                        )
+                    }
                     true
                 },
             ),

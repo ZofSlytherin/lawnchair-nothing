@@ -12,6 +12,13 @@ class Converters {
 
     @TypeConverter
     fun toComponentKey(value: String?) = value?.let { ComponentKey.fromString(it) }
+
+    @TypeConverter
+    fun fromStringSet(value: Set<String>?): String? = value?.joinToString("\n")
+
+    @TypeConverter
+    fun toStringSet(value: String?): Set<String> =
+        value?.split("\n")?.filter { it.isNotEmpty() }?.toSet() ?: emptySet()
 }
 
 fun AppInfo.toEntity(folderId: Int): FolderItemEntity {
