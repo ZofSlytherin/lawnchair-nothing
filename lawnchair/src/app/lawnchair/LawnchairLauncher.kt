@@ -20,6 +20,7 @@ import android.animation.AnimatorSet
 import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
+import android.speech.RecognizerIntent
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.os.Bundle
@@ -554,7 +555,36 @@ class LawnchairLauncher : QuickstepLauncher() {
         }
     }
 
+    private var voiceSearchCallback: ((String) -> Unit)? = null
+
+    fun startVoiceAppSearch(onResult: (String) -> Unit) {
+        voiceSearchCallback = onResult
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak app name")
+        }
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQUEST_VOICE_APP_SEARCH)
+        } catch (_: Exception) {
+            voiceSearchCallback = null
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_VOICE_APP_SEARCH && resultCode == RESULT_OK) {
+            val query = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!query.isNullOrBlank()) {
+                voiceSearchCallback?.invoke(query)
+            }
+            voiceSearchCallback = null
+        }
+    }
+
     companion object {
+        private const val REQUEST_VOICE_APP_SEARCH = 201
         private const val FLAG_RECREATE = 1 shl 0
         private const val FLAG_RESTART = 1 shl 1
 

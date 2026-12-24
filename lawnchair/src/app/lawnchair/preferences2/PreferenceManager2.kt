@@ -366,6 +366,16 @@ class PreferenceManager2 @Inject constructor(
         defaultValue = true,
     )
 
+    val nothingSmartDrawerFavouriteApps = preference(
+        key = stringSetPreferencesKey(name = "nothing_smart_drawer_favourite_apps"),
+        defaultValue = emptySet(),
+    )
+
+    val nothingSmartDrawerPinnedCategories = preference(
+        key = stringSetPreferencesKey(name = "nothing_smart_drawer_pinned_categories"),
+        defaultValue = emptySet(),
+    )
+
     val nothingWidgetRecommendations = preference(
         key = booleanPreferencesKey(name = "nothing_widget_recommendations"),
         defaultValue = true,

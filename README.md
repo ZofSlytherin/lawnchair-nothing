@@ -4,18 +4,18 @@
 
 > [!NOTE]
 > **Disclaimer & Project Motive**
-> Glyph is a **fun, personal side project** created out of curiosity and appreciation for clean, distraction-free mobile interfaces. It is **not intended to be sold or distributed commercially**.
+> Glyph is a **personal passion project** built out of curiosity and a love for clean, thoughtful mobile interfaces—crafted in collaboration with an AI coding agent to iterate quickly and explore new ideas. It is **not intended to be sold or distributed commercially**.
 >
-> This project is **inspired by Nothing OS and the Nothing Launcher**, and is not affiliated with, endorsed by, or associated with Nothing Technology Limited. No proprietary Nothing assets are included—all visuals use original/open assets, system fonts, and standard emojis.
+> This project is **inspired by Nothing OS and the Nothing Launcher**, and is not affiliated with, endorsed by, or associated with Nothing Technology Limited. No proprietary Nothing assets are included—all visuals use original or open assets, system fonts, and standard emojis.
 
 ---
 
 ## Why This Project Exists
 
 The goal behind Glyph is simple:
-- **Explore & learn:** Experiment with modern Android launcher internals (Launcher3, Jetpack Compose, Room, and Material 3) by building a cohesive, opinionated home screen experience.
-- **Minimalist & functional:** Bring the clean, high-contrast aesthetic and smart organization of Nothing OS-style launchers to any Android device running Lawnchair's Android 16 codebase.
-- **Local-first & private:** Keep everything local on-device with zero analytics, zero accounts, and no cloud sync.
+- **Explore & learn:** Experiment with modern Android launcher internals (Launcher3, Jetpack Compose, Room, and Material 3) alongside an AI coding agent, turning ideas into working features quickly.
+- **Minimalist & functional:** Bring a calm, high-contrast aesthetic and smart app organization to any Android device running Lawnchair's Android 16 codebase.
+- **Local-first & private:** Keep everything on-device with zero analytics, zero accounts, and no cloud sync.
 
 ---
 
@@ -24,9 +24,10 @@ The goal behind Glyph is simple:
 - **Nothing OS-Inspired Aesthetic:** High-contrast dark and light system-aware surfaces (`#121213` / `#1C191E` dark, `#F3F1EC` light), dot-matrix display accents, and clean pill-shaped UI elements.
 - **Monochrome & Themed Icons:** For a Nothing OS-inspired icon pack, you can pair it with **[Nothing-LawnIcons](https://github.com/Jefino9488/Nothing-LawnIcons)**.
 - **Smart App Drawer:**
-  - Top **Featured Apps** pill with 4 quick-access suggested/recent apps.
-  - 2-column category cards (*Social, Games, Utilities, Entertainment, Lifestyle, Finance*, etc.) using an asymmetric **3+4 layout** (3 direct-launch icons + a 2×2 mini cluster to open the full category).
-  - Floating bottom search pill with an overflow menu to switch to **A–Z mode** or manage **Hidden Apps**.
+  - **Favourites** at the top with up to 2 pinned categories, 4 quick-launch favourite apps, and an overflow menu (`Edit Favourites`, **A–Z List**, **Hidden Apps**).
+  - **Suggestions** card with 8 usage-ranked apps and a refresh button (`↻`) to cycle through more suggestions.
+  - 2-column category cards (*Primary, Social, Games, Utilities, Entertainment, Lifestyle*, etc.) ordered by recent usage, with 3 direct-launch icons and a 4-dot folder button to expand the remaining apps.
+  - Accessible **Voice** and **Search** action buttons for instant app lookup.
 - **Lawnchair Foundations:** Retains Lawnchair's customization options (icon packs, fonts, global search, and Android 16 Launcher3 base).
 
 ### Work in Progress (Under Development)
